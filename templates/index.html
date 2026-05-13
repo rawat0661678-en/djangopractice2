@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block 'title' %}home{% endblock %}
+
+{% block 'body' %}
+
+    <marquee onmouseover="this.stop()" onmouseout="this.start()">
+        {% for service in services_details %}
+        <a href="{% url 'service_details' service.id %}">join our {{ service.service_title }} channel</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        {% endfor %}    
+    </marquee>
+    {{ request.path }}
+{% endblock %}
